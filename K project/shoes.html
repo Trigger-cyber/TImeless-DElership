@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoes Collection</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.info{
+padding:20px;
+}
+
+.price{
+color:green;
+font-size:22px;
+font-weight:bold;
+}
+
+.btn{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:10px 15px;
+text-decoration:none;
+border-radius:5px;
+margin-top:10px;
+}
+
+.home{
+display:block;
+width:200px;
+margin:20px auto;
+text-align:center;
+background:#111;
+color:white;
+padding:12px;
+text-decoration:none;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Shoes Collection</h1>
+</header>
+
+<div class="products">
+
+<div class="card">
+<img src="images/shoe1.jpg">
+<div class="info">
+<h3>Nike Air</h3>
+<p class="price">GH₵ 600</p>
+<a href="https://wa.me/+233257278610" class="btn">Order Now</a>
+</div>
+</div>
+
+<div class="card">
+<img src="images/shoe2.jpg">
+<div class="info">
+<h3>Adidas Runner</h3>
+<p class="price">GH₵ 550</p>
+<a href="https://wa.me/+233257278610" class="btn">Order Now</a>
+</div>
+</div>
+
+</div>
+
+<a href="index.html" class="home">Back Home</a>
+
+<footer>© 2026 Andreas Business Hub</footer>
+
+</body>
+</html>

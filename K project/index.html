@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas Business Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.6);
+    padding:40px;
+    border-radius:10px;
+    color:white;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#25D366;
+    color:white;
+    padding:12px 25px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.section{
+    padding:60px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content a{
+    display:inline-block;
+    margin-top:10px;
+    background:#111;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.contact{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.contact a{
+    color:#25D366;
+    text-decoration:none;
+}
+
+.socials{
+    margin-top:20px;
+}
+
+.socials a{
+    margin:0 10px;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Andreas Business Hub</div>
+
+    <nav>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your Trusted Online Store</h1>
+        <p>Cars • Bags • Shoes • Food Stuffs</p>
+
+        <a class="btn"
+        href="https://wa.me/+233257278610"
+        target="_blank">
+        Chat on WhatsApp
+        </a>
+    </div>
+</section>
+
+<section class="section" id="products">
+
+<h2 class="section-title">Our Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7">
+<div class="card-content">
+<h3>Cars</h3>
+<p>Quality vehicles at affordable prices.</p>
+<a href="cars.html">View Cars</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<div class="card-content">
+<h3>Shoes</h3>
+<p>Fashionable and durable footwear.</p>
+<a href="shoes.html">View Shoes</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3">
+<div class="card-content">
+<h3>Male & Female Bags</h3>
+<p>Luxury bags for all occasions.</p>
+<a href="bags.html">View Bags</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e">
+<div class="card-content">
+<h3>Food Stuffs</h3>
+<p>Fresh groceries and household essentials.</p>
+<a href="food.html">View Food Stuffs</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<p>
+Phone:
+<a href="tel:+233257278610">
++233 XXX XXX XXX
+</a>
+</p>
+
+<p style="margin-top:10px;">
+WhatsApp:
+<a href="https://wa.me/+233257278610">
+Chat Now
+</a>
+</p>
+
+<div class="socials">
+
+<a href="https://facebook.com/yourpage">
+Facebook
+</a>
+
+<a href="https://instagram.com/yourpage">
+Instagram
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Andreas Business Hub. All Rights Reserved.
+</footer>
+
+</body>
+</html>

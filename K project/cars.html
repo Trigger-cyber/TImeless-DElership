@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeless Automobile</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0b0b0b;
+color:white;
+}
+
+/* HEADER */
+.header{
+background:#111;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:2px solid gold;
+position:sticky;
+top:0;
+}
+
+.logo{
+color:gold;
+font-size:22px;
+font-weight:bold;
+}
+
+.nav a{
+color:white;
+margin-left:15px;
+text-decoration:none;
+font-size:14px;
+}
+
+.nav a:hover{
+color:gold;
+}
+
+/* HERO */
+.hero{
+background:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=80");
+background-size:cover;
+background-position:center;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero h1{
+position:relative;
+font-size:40px;
+color:gold;
+}
+
+/* CONTAINER */
+.container{
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+/* ABOUT LINK */
+.about-link{
+background:#151515;
+padding:15px;
+border-radius:10px;
+border:1px solid #333;
+margin-bottom:15px;
+}
+
+.about-link a{
+color:gold;
+text-decoration:none;
+}
+
+/* FILTER */
+.panel{
+background:#151515;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+input, select{
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:none;
+width:180px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:15px;
+}
+
+/* CARD */
+.card{
+background:#111;
+border:1px solid #2a2a2a;
+border-radius:12px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:gold;
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:cover;
+}
+
+.card-content{
+padding:12px;
+}
+
+.title{
+font-size:18px;
+font-weight:bold;
+}
+
+.price{
+color:gold;
+font-weight:bold;
+margin:6px 0;
+}
+
+.details{
+font-size:13px;
+opacity:0.8;
+line-height:1.5;
+}
+
+.badge{
+display:inline-block;
+padding:5px 10px;
+border-radius:6px;
+font-size:12px;
+margin-top:8px;
+}
+
+.available{background:green;}
+.reserved{background:orange;}
+.sold{background:red;}
+
+/* BUTTON */
+.btn{
+display:block;
+text-align:center;
+margin-top:12px;
+padding:10px;
+border-radius:8px;
+background:gold;
+color:black;
+font-weight:bold;
+text-decoration:none;
+}
+.btn:hover{
+background:#d4af37;
+}
+
+/* FOOTER */
+footer{
+margin-top:30px;
+text-align:center;
+padding:20px;
+border-top:1px solid #333;
+color:#aaa;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+<div class="logo">Timeless Automobile</div>
+<div class="nav">
+<a href="#cars">Cars</a>
+<a href="#about">About Timeless</a>
+<a href="https://www.google.com/search?q=Timeless+Automobile+car+dealership" target="_blank">
+Learn More
+</a>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<h1>Luxury Cars. Trusted Deals. Timeless Drive.</h1>
+</div>
+
+<div class="container">
+
+<!-- ABOUT LINK -->
+<div class="about-link" id="about">
+<h3>About Timeless Automobile</h3>
+<p>
+Timeless Automobile is a premium car dealership focused on luxury, reliability, and trust.
+We provide carefully selected vehicles for buyers who value quality and performance.
+</p>
+
+<a href="https://www.google.com/search?q=what+is+Timeless+Automobile+dealership+meaning"
+target="_blank">
+Read more about Timeless →
+</a>
+</div>
+
+<!-- FILTER -->
+<div class="panel">
+<h3>Find Your Car</h3>
+
+<input id="search" placeholder="Search car..." onkeyup="displayCars()">
+<input id="minPrice" placeholder="Min Price" oninput="displayCars()">
+<input id="maxPrice" placeholder="Max Price" oninput="displayCars()">
+
+<select id="filterStatus" onchange="displayCars()">
+<option value="">All Status</option>
+<option>Available</option>
+<option>Reserved</option>
+<option>Sold</option>
+</select>
+</div>
+
+<!-- CARS -->
+<div class="grid" id="cars"></div>
+
+</div>
+
+<footer>
+© 2026 Timeless Automobile. All rights reserved.
+</footer>
+
+<script>
+
+const defaultImage = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80";
+
+let cars = [
+{
+name:"Toyota Supra",
+price:250000,
+year:"2020",
+fuel:"Petrol",
+transmission:"Automatic",
+image:"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
+status:"Available"
+},
+{
+name:"BMW M4",
+price:320000,
+year:"2022",
+fuel:"Petrol",
+transmission:"Automatic",
+image:"https://images.unsplash.com/photo-1619767886584-7c8b9b0d4c2a?auto=format&fit=crop&w=1200&q=80",
+status:"Reserved"
+},
+{
+name:"Mercedes AMG GT",
+price:400000,
+year:"2023",
+fuel:"Petrol",
+transmission:"Automatic",
+image:"https://images.unsplash.com/photo-1618843479313-40f8e1b4e1d5?auto=format&fit=crop&w=1200&q=80",
+status:"Available"
+}
+];
+
+function displayCars(){
+
+let box = document.getElementById("cars");
+box.innerHTML = "";
+
+let search = document.getElementById("search").value.toLowerCase();
+let min = document.getElementById("minPrice").value;
+let max = document.getElementById("maxPrice").value;
+let statusFilter = document.getElementById("filterStatus").value;
+
+cars.forEach(car=>{
+
+if(!car.name.toLowerCase().includes(search)) return;
+if(min && car.price < min) return;
+if(max && car.price > max) return;
+if(statusFilter && car.status !== statusFilter) return;
+
+let usd = (car.price / 15).toFixed(0);
+
+box.innerHTML += `
+<div class="card" id="cars">
+
+<img src="${car.image || defaultImage}">
+
+<div class="card-content">
+
+<div class="title">${car.name}</div>
+
+<div class="price">GH₵ ${car.price} / $${usd}</div>
+
+<div class="details">
+🚗 ${car.year}<br>
+⛽ ${car.fuel}<br>
+⚙ ${car.transmission}
+</div>
+
+<div class="badge ${car.status.toLowerCase()}">
+${car.status}
+</div>
+
+<a class="btn"
+href="https://wa.me/233000000000?text=I%20want%20to%20buy%20the%20${car.name}"
+target="_blank">
+Buy Now
+</a>
+
+</div>
+</div>
+`;
+});
+}
+
+displayCars();
+
+</script>
+
+</body>
+</html>
